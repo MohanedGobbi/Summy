@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Summy Settings</title>
+<link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="page">
+    <div class="card">
+      <div class="card-header">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5c.3 2.7 1 4.6 2.2 5.8 1.2 1.2 3.1 1.9 5.8 2.2-2.7.3-4.6 1-5.8 2.2-1.2 1.2-1.9 3.1-2.2 5.8-.3-2.7-1-4.6-2.2-5.8C8.6 11.4 6.7 10.7 4 10.4c2.7-.3 4.6-1 5.8-2.2C11 6.9 11.7 5 12 2.5Z" fill="url(#g)"/>
+            <defs>
+              <linearGradient id="g" x1="4" y1="2.5" x2="20" y2="18.5" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#7C7BFF"/>
+                <stop offset="1" stop-color="#0A84FF"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <div>
+          <h1>Summy</h1>
+          <p class="subtitle">Settings</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="apiKey">Gemini API Key</label>
+        <div class="input-row">
+          <input id="apiKey" type="password" placeholder="AIza…" autocomplete="off" spellcheck="false" />
+          <button id="toggleKeyVisibility" class="icon-btn" type="button" title="Show key" aria-label="Show key">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        <p class="field-note">Stored only in your browser, sent only to Google's Gemini API. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get a free API key →</a></p>
+      </div>
+
+      <div class="field">
+        <label for="modelSelect">Model</label>
+        <select id="modelSelect">
+          <option value="gemini-2.5-flash">Gemini 2.5 Flash — fast &amp; balanced (recommended)</option>
+          <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite — fastest, lightweight</option>
+          <option value="gemini-2.5-pro">Gemini 2.5 Pro — highest quality</option>
+          <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Default summary length</label>
+        <div class="segmented" id="lengthSegment">
+          <button class="segment" data-value="brief" role="tab">Brief</button>
+          <button class="segment" data-value="standard" role="tab" aria-selected="true">Standard</button>
+          <button class="segment" data-value="detailed" role="tab">Detailed</button>
+          <div class="segment-indicator" id="segmentIndicator"></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="saveBtn" class="primary-btn">Save</button>
+        <span id="savedToast" class="saved-toast hidden">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          Saved
+        </span>
+      </div>
+    </div>
+
+    <p class="footnote">Your key never leaves this device except in direct requests to Google's Gemini API.</p>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

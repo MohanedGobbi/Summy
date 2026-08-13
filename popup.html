@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Summy</title>
+<link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5c.3 2.7 1 4.6 2.2 5.8 1.2 1.2 3.1 1.9 5.8 2.2-2.7.3-4.6 1-5.8 2.2-1.2 1.2-1.9 3.1-2.2 5.8-.3-2.7-1-4.6-2.2-5.8C8.6 11.4 6.7 10.7 4 10.4c2.7-.3 4.6-1 5.8-2.2C11 6.9 11.7 5 12 2.5Z" fill="url(#g)"/>
+            <defs>
+              <linearGradient id="g" x1="4" y1="2.5" x2="20" y2="18.5" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#7C7BFF"/>
+                <stop offset="1" stop-color="#0A84FF"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-name">Summy</span>
+      </div>
+      <button id="settingsBtn" class="icon-btn" title="Settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 13.5a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.04 1.56V20a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.96 18.35a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 13.9 1.7 1.7 0 0 0 3.04 12.86H2.9a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 7.65 1.7 1.7 0 0 0 4.3 5.78l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.06A1.7 1.7 0 0 0 10.1 1.73V1.6a2 2 0 1 1 4 0v.09c.02.67.4 1.28 1.02 1.56h.06a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.06c.28.62.89 1.03 1.56 1.04h.13a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.56 1.04Z"/>
+        </svg>
+      </button>
+    </header>
+
+    <main id="content">
+      <section class="page-card" id="pageCard">
+        <img id="favicon" class="favicon" alt="" />
+        <div class="page-info">
+          <div class="page-title" id="pageTitle">Loading…</div>
+          <div class="page-domain" id="pageDomain">&nbsp;</div>
+        </div>
+      </section>
+
+      <div class="segmented" id="lengthSegment" role="tablist" aria-label="Summary length">
+        <button class="segment" data-value="brief" role="tab">Brief</button>
+        <button class="segment" data-value="standard" role="tab" aria-selected="true">Standard</button>
+        <button class="segment" data-value="detailed" role="tab">Detailed</button>
+        <div class="segment-indicator" id="segmentIndicator"></div>
+      </div>
+
+      <div id="stateArea">
+        <div id="idleState" class="state">
+          <button id="summarizeBtn" class="primary-btn">
+            <svg viewBox="0 0 24 24" fill="none" class="btn-icon">
+              <path d="M12 2.5c.3 2.7 1 4.6 2.2 5.8 1.2 1.2 3.1 1.9 5.8 2.2-2.7.3-4.6 1-5.8 2.2-1.2 1.2-1.9 3.1-2.2 5.8-.3-2.7-1-4.6-2.2-5.8C8.6 11.4 6.7 10.7 4 10.4c2.7-.3 4.6-1 5.8-2.2C11 6.9 11.7 5 12 2.5Z" fill="currentColor"/>
+            </svg>
+            <span>Summarize Page</span>
+          </button>
+          <p class="hint" id="idleHint"></p>
+        </div>
+
+        <div id="loadingState" class="state hidden">
+          <div class="skeleton-line w80"></div>
+          <div class="skeleton-line w95"></div>
+          <div class="skeleton-line w60"></div>
+          <div class="skeleton-line w90"></div>
+          <div class="skeleton-line w70"></div>
+          <p class="loading-caption" id="loadingCaption">Reading the page…</p>
+        </div>
+
+        <div id="resultState" class="state hidden">
+          <div class="summary-card" id="summaryCard"></div>
+          <div class="action-row">
+            <button id="copyBtn" class="ghost-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="btn-icon-sm">
+                <rect x="9" y="9" width="12" height="12" rx="2.5"/>
+                <path d="M5 15V5a2 2 0 0 1 2-2h10"/>
+              </svg>
+              <span>Copy</span>
+            </button>
+            <button id="regenBtn" class="ghost-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="btn-icon-sm">
+                <path d="M3 12a9 9 0 1 1 2.64 6.36"/>
+                <path d="M3 21v-6h6"/>
+              </svg>
+              <span>Regenerate</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="errorState" class="state hidden">
+          <div class="error-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="error-icon">
+              <circle cx="12" cy="12" r="9.25"/>
+              <path d="M12 8v5"/>
+              <path d="M12 16.2v.1"/>
+            </svg>
+            <p id="errorMessage">Something went wrong.</p>
+          </div>
+          <div class="action-row">
+            <button id="retryBtn" class="primary-btn small">Try Again</button>
+            <button id="openSettingsFromError" class="ghost-btn small hidden">Open Settings</button>
+          </div>
+        </div>
+
+        <div id="unsupportedState" class="state hidden">
+          <div class="error-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="error-icon">
+              <rect x="3.5" y="4.5" width="17" height="14" rx="2.5"/>
+              <path d="M3.5 9h17"/>
+            </svg>
+            <p>Summy can't read this kind of page.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span id="modelLabel">Gemini</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
